@@ -9,7 +9,6 @@ import { fileURLToPath } from 'url';
 import { env } from './config/env.js';
 import { csrfProtect } from './middleware/csrfMiddleware.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
-import { sendSuccess } from './utils/apiResponse.js';
 
 import authRoutes from './routes/authRoutes.js';
 import formRoutes from './routes/formRoutes.js';
@@ -78,9 +77,9 @@ export function createApp() {
   mountApiRoutes('/api');
   mountApiRoutes('/api/v1');
 
-  // Optional single-origin static serving (when SERVE_CLIENT=true in Render/Docker)
+  // Single-origin static serving when client/dist exists and SERVE_CLIENT is not 'false'
   if (env.serveClient) {
-    const clientDistDir = path.resolve(__dirname, '../../../client/dist');
+    const clientDistDir = path.resolve(__dirname, '../../client/dist');
     if (fs.existsSync(clientDistDir)) {
       app.use(express.static(clientDistDir));
       app.get('*', (req, res, next) => {

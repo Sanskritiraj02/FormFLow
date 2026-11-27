@@ -39,7 +39,7 @@ export const env = {
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   cookieSecure,
   cookieSameSite,
-  serveClient: process.env.SERVE_CLIENT === 'true',
+  serveClient: process.env.SERVE_CLIENT !== 'false',
   inactivityWindowMinutes: Number(process.env.INACTIVITY_WINDOW_MINUTES) || 30,
   seedDemoData: isProd
     ? process.env.SEED_DEMO_DATA === 'true'

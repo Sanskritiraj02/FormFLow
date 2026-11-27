@@ -266,4 +266,11 @@ describe('FormFlow API Integration, Security & End-to-End Tracking', () => {
     // Verify ObjectId sanity
     expect(mongoose.Types.ObjectId.isValid(creatorId)).toBe(true);
   });
+
+  it('serves built React index.html on GET / when client/dist exists', async () => {
+    const res = await request(app).get('/');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('text/html');
+    expect(res.text).toContain('<div id="root"></div>');
+  });
 });
